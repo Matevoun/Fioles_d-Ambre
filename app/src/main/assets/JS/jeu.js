@@ -1,14 +1,16 @@
 /*
- * Jeu : Fioles d'Ambre
+ * Les Fioles d'Ambre
  * Les boutons, la partie, l'enregistrement dans le navigateur.
  * ©2026, Mathieu CHARREYRE pour WDA & Ambre.
  * Avant une modification : Lire JS/doctrine.js
  *
  * Ce fichier est fait pour etre lu. Les autres, dans le meme dossier JS :
- *    regle.js  : Les regles
+ *    badge.js  : Le badge Play
  *    dessin.js : Les fioles
- *    son.js    : Les sons
  *  doctrine.js : Les regles de codage
+ *      jeu.js  : La partie
+ *    regle.js  : Les regles
+ *    son.js    : Les sons
  *    textes.js : Les textes
  * Les images sont dans Picts. La feuille est CSS/fioles.css.
  */
@@ -65,6 +67,7 @@ function labelOf(spec) {
   return ligneNiveau(spec);
 }
 
+// Lisse une progression de 0 a 1. Le versement accelere, puis ralentit.
 function ease(t) {
   const x = Math.min(1, Math.max(0, t));
   return x * x * (3 - 2 * x);
@@ -106,6 +109,7 @@ function save() {
   localStorage.setItem(SAVE_KEY, JSON.stringify(data));
 }
 
+// Vrai si le tableau est une fiole : Chaque couche a une couleur et un voile.
 function isVial(value) {
   if (!Array.isArray(value)) return false;
   return value.every(
@@ -113,10 +117,12 @@ function isVial(value) {
   );
 }
 
+// Vrai si la liste est une suite de versements valides pour n fioles.
 function isMoveList(value, n) {
   return Array.isArray(value) && value.every((m) => m && Number.isInteger(m.from) && Number.isInteger(m.to) && m.from >= 0 && m.to >= 0 && m.from < n && m.to < n && m.from !== m.to);
 }
 
+// Relit la campagne mise de cote pendant Panique. Null si elle est cassee.
 function readCampaign(value) {
   if (!value || typeof value.level !== "number" || !Array.isArray(value.vials) || !Array.isArray(value.initial)) return null;
   if (!value.vials.every(isVial) || !value.initial.every(isVial)) return null;
@@ -133,6 +139,7 @@ function readCampaign(value) {
   };
 }
 
+// Reconstruit le descriptif d'un melange Panique. Null si le nombre de fioles ne colle pas.
 function specPanique(value, n) {
   if (value && value.colors + value.empties === n && value.colors >= 8 && value.colors <= 12 && value.empties === 1) {
     return {
@@ -228,11 +235,11 @@ function load() {
     if (isWon(model.vials)) model.phase = "won";
     else if (model.phase === "play" && canStillWin(model.vials) === false) model.phase = "lost";
   } catch {
-    /* partie illisible : on recommence au titre */
+    /* partie illisible : On recommence au titre */
   }
 }
 
-// Termine un versement : compte le coup, bouche, ou annonce la victoire.
+// Termine un versement : Compte le coup, bouche, ou annonce la victoire.
 function finishPour(done) {
   if (anim !== done) return;
   anim = null;
@@ -256,12 +263,13 @@ function finishPour(done) {
   paintChrome();
 }
 
+// Fait trembler une fiole et joue le son du refus.
 function shake(index) {
   anim = { kind: "shake", index, t0: performance.now() };
   mixer.deny();
 }
 
-// Un toucher sur une fiole : la choisir, ou verser dedans.
+// Un toucher sur une fiole : La choisir, ou verser dedans.
 function choose(index) {
   if (model.phase !== "play") return;
   if (anim?.kind === "pour") return;
@@ -310,6 +318,7 @@ function choose(index) {
   paintChrome();
 }
 
+// Traduit le doigt en numero de fiole. Un toucher a cote enleve la selection.
 function onPointer(e) {
   if (performance.now() < arm) return;
   if (!canvas) return;
@@ -326,6 +335,7 @@ function onPointer(e) {
   choose(hit);
 }
 
+// Revient d'un versement. Pendant le jet, il coupe le jet.
 function undo() {
   if (model.phase === "title") return;
   mixer.unlock();
@@ -352,6 +362,7 @@ function undo() {
   paintChrome();
 }
 
+// Rejoue le meme melange depuis le debut.
 function restart() {
   if (anim?.kind === "pour") return;
   mixer.unlock();
@@ -370,6 +381,7 @@ function restart() {
   paintChrome();
 }
 
+// Ouvre un niveau de campagne deja debloque.
 function go(level) {
   if (level < 1 || level > model.unlocked) return;
   if (anim?.kind === "pour") return;
@@ -380,6 +392,7 @@ function go(level) {
   render();
 }
 
+// Montre un versement qui mene encore a la victoire.
 function hint() {
   if (model.phase !== "play" || anim?.kind === "pour") return;
   mixer.unlock();
@@ -397,6 +410,7 @@ function hint() {
   paintChrome();
 }
 
+// Coupe ou retablit le son. Le premier toucher sur l'accueil lance la nappe.
 function toggleMute() {
   mixer.unlock();
   if (!model.muted && model.phase === "title" && !mixer.labOn()) {
@@ -410,6 +424,7 @@ function toggleMute() {
   paintChrome();
 }
 
+// Quitte l'accueil et ouvre la campagne.
 function start() {
   arm = performance.now() + 450;
   mixer.unlock();
@@ -419,7 +434,7 @@ function start() {
   render();
 }
 
-// Panique : un melange neuf, au maximum. La campagne en cours est mise de cote.
+// Panique : Un melange neuf, au maximum. La campagne en cours est mise de cote.
 function enterBerzerk() {
   if (anim?.kind === "pour") return;
   if (model.mode === "berzerk") {
@@ -446,6 +461,7 @@ function enterBerzerk() {
   render();
 }
 
+// Tire un melange Panique neuf. Ne l'affiche pas encore.
 function dealBerzerk(unlocked, muted, seenPlateau) {
   const seed = (Date.now() ^ Math.floor(Math.random() * 0x100000000)) >>> 0;
   const made = generateBerzerk(seed);
@@ -471,6 +487,7 @@ function dealBerzerk(unlocked, muted, seenPlateau) {
   };
 }
 
+// Remplace le melange Panique par un autre. Garde la campagne de cote.
 function newDeal() {
   if (anim?.kind === "pour") return;
   mixer.unlock();
@@ -485,6 +502,7 @@ function newDeal() {
   render();
 }
 
+// Quitte Panique et rend la campagne laissee en cours.
 function leaveBerzerk() {
   if (model.mode !== "berzerk" || anim?.kind === "pour") return;
   const kept = model.campaign;
@@ -524,6 +542,7 @@ function leaveBerzerk() {
   render();
 }
 
+// Ouvre ou ferme la fenetre A propos.
 function setAbout(open) {
   about = open;
   if (!open) wipeAsk = false;
@@ -597,6 +616,7 @@ function loop(now) {
   frame = requestAnimationFrame(loop);
 }
 
+// Recale le canvas sur la taille de l'ecran et la densite de pixels.
 function resize() {
   if (!canvas || !ctx) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -614,10 +634,12 @@ function bulle(cle) {
   const t = textes[cle];
   return `title="${t}" aria-label="${t}"`;
 }
+// Lance la nappe sur l'accueil. L'arrete des qu'une partie commence.
 function syncLab() {
   mixer.lab(model.phase === "title" && !model.muted);
 }
 
+// Reconstruit la page : L'accueil, ou la partie.
 function render() {
   cancelAnimationFrame(frame);
   const coups = ligneCoups(model.moves);
@@ -750,7 +772,7 @@ function paintChrome() {
           <p class="credits">${textes.developpe} <strong>${textes.benevollement}</strong> ${textes.par} <a href="${textes.urlAuteur}" target="_blank" rel="noreferrer" ${bulle("aideAuteur")}>${textes.auteur}</a> ${textes.pourAsso}<a href="${textes.urlAsso}" target="_blank" rel="noreferrer" ${bulle("aideAsso")}>${textes.asso}</a>.</p>
           <p>${textes.prenom}</p>
           <p class="licence">${textes.licence}</p>
-          <p class="links"><a href="${textes.urlWeb}" target="_blank" rel="noreferrer" ${bulle("aideWeb")}>${textes.versionWeb}</a><a href="${textes.urlConfidentialite}" target="_blank" rel="noreferrer" ${bulle("aideConfidentialite")}>${textes.confidentialite}</a></p>
+          <p class="links"><a href="${textes.urlWeb}" target="_blank" rel="noreferrer" ${bulle("aideWeb")}>${textes.versionWeb}</a><a href="${textes.urlItch}" target="_blank" rel="noreferrer" ${bulle("aideItch")}>${textes.itch}</a><a href="${textes.urlConfidentialite}" target="_blank" rel="noreferrer" ${bulle("aideConfidentialite")}>${textes.confidentialite}</a></p>
           <p>${textes.don}</p>
           <p class="links"><a href="${textes.urlHello}" target="_blank" rel="noreferrer" ${bulle("aideHello")}>${textes.hello}</a><a href="${textes.urlPaypal}" target="_blank" rel="noreferrer" ${bulle("aidePaypal")}>${textes.paypal}</a></p>
           ${
@@ -820,8 +842,10 @@ app.addEventListener("pointerdown", () => {
 });
 
 // Site seulement. Ces deux fichiers partent aussi dans l'APK.
-// Ils ne s'affichent pas : l'application n'est pas sur mathieu.charreyre.net.
-if (location.hostname === "mathieu.charreyre.net") {
+// Site et itch.io. Pas l'application : Son adresse n'est ni charreyre.net, ni itch.
+const hote = location.hostname;
+const badgeIci = hote === "mathieu.charreyre.net" || hote.endsWith(".itch.io") || hote.endsWith(".itch.zone");
+if (badgeIci) {
   const badge = document.createElement("script");
   badge.src = "./JS/badge.js";
   badge.async = true;

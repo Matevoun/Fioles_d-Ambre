@@ -1,10 +1,27 @@
 /*
- * WEB SEULEMENT. Ne pas copier ce dossier dans les assets Android.
- * Le jeu ne l'appelle que si l'adresse est mathieu.charreyre.net.
+ * # Les Fioles d'Ambre
+ *
+ * ©2026, Mathieu CHARREYRE pour WDA & Ambre.
+ * Avant une modification : Lire JS/doctrine.js
+ *
+ * Ce fichier est fait pour etre lu. Les autres, dans le meme dossier JS :
+ *    badge.js  : Le badge Play
+ *    dessin.js : Les fioles
+ *  doctrine.js : Les regles de codage
+ *      jeu.js  : La partie
+ *    regle.js  : Les regles
+ *    son.js    : Les sons
+ *    textes.js : Les textes
+ * Les images sont dans Picts. La feuille est CSS/fioles.css.
+ *
+ * Le badge ne s'affiche que sur mathieu.charreyre.net et sur itch.io.
+ * Dans l'application, l'adresse n'est ni l'une ni l'autre, donc il reste muet.
  * S'il manque, A propos n'a pas de badge. Rien d'autre ne change.
  */
 (function () {
-  if (location.hostname !== "mathieu.charreyre.net") return;
+  const hote = location.hostname;
+  const badgeIci = hote === "mathieu.charreyre.net" || hote.endsWith(".itch.io") || hote.endsWith(".itch.zone");
+  if (!badgeIci) return;
 
   const style = document.createElement("style");
   style.textContent = [
@@ -13,6 +30,7 @@
   ].join("");
   document.head.appendChild(style);
 
+  // Pose le badge Google Play sous la licence, une seule fois.
   const placer = () => {
     document.querySelectorAll("#app .card").forEach((card) => {
       const titre = card.querySelector("h2");

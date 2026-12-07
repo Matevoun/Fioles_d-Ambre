@@ -1,9 +1,19 @@
 /*
- * Dessins : Fioles d'Ambre
+ * Les Fioles d'Ambre
  * Dessine les fioles. Le verre est Picts/fiole.png. Le bouchon est Picts/bouchon.png.
  * La melasse est dessinee dessous. Les mots sont dans textes.js.
  * ©2026, Mathieu CHARREYRE pour WDA & Ambre.
  * Avant une modification : Lire JS/doctrine.js
+ *
+ * Ce fichier est fait pour etre lu. Les autres, dans le meme dossier JS :
+ *    badge.js  : Le badge Play
+ *    dessin.js : Les fioles
+ *  doctrine.js : Les regles de codage
+ *      jeu.js  : La partie
+ *    regle.js  : Les regles
+ *    son.js    : Les sons
+ *    textes.js : Les textes
+ * Les images sont dans Picts. La feuille est CSS/fioles.css.
  */
 
 import { CAPACITY, MELASSES } from "./regle.js";
@@ -13,6 +23,7 @@ const corkUrl = new URL("../Picts/bouchon.png", import.meta.url).href;
 const INK = "#140e16";
 const LAMP = "#e7a24a";
 const PARCHMENT = "#f6ecdf";
+// Place les fioles. Une rangee jusqu'a 6, deux rangees au-dela.
 function layoutVials(count, w, h) {
   const rows = count > 6 ? 2 : 1;
   const cols = Math.ceil(count / rows);
@@ -43,6 +54,7 @@ function layoutVials(count, w, h) {
   }
   return out;
 }
+// Dit quelle fiole est sous le doigt. Null si aucune.
 function hitTest(layouts, x, y) {
   let best = null;
   let bestD = Infinity;
@@ -59,9 +71,11 @@ function hitTest(layouts, x, y) {
   }
   return best;
 }
+// Ralentit la fin d'un mouvement. Sert a la descente du bouchon.
 function easeOut(t) {
   return 1 - (1 - t) * (1 - t);
 }
+// Dessine le fond, les fioles, le jet, puis les bulles de victoire.
 function drawScene(ctx, w, h, frame) {
   ctx.clearRect(0, 0, w, h);
   ctx.fillStyle = INK;
@@ -117,6 +131,7 @@ function drawScene(ctx, w, h, frame) {
   }
   return layouts;
 }
+// Dessine le ruban de melasse entre deux goulots.
 function drawStream(ctx, a, b, color, p, time, selected) {
   const ink = MELASSES[color] ?? MELASSES[0];
   const shown = 0.25 + 0.75 * Math.min(1, Math.max(0, p));
@@ -184,6 +199,7 @@ const INNER_T = 156 / 1024;
 const INNER_B = 928 / 1024;
 let vialImg = null;
 let corkImg = null;
+// Charge une image une seule fois. Null tant qu'elle n'est pas prete.
 function loadImage(src, slot) {
   if (typeof Image === "undefined") return null;
   if (!slot.img) {
@@ -193,18 +209,21 @@ function loadImage(src, slot) {
   }
   return slot.img.complete && slot.img.naturalWidth > 0 ? slot.img : null;
 }
+// L'image du verre, ou null.
 function vialImage() {
   const box = { img: vialImg };
   const img = loadImage(vialUrl, box);
   vialImg = box.img;
   return img;
 }
+// L'image du liege, ou null.
 function corkImage() {
   const box = { img: corkImg };
   const img = loadImage(corkUrl, box);
   corkImg = box.img;
   return img;
 }
+// Le rectangle interieur ou la melasse a le droit d'etre.
 function liquidBox(box) {
   const leftEdge = box.x - box.w / 2;
   return {
@@ -214,6 +233,7 @@ function liquidBox(box) {
     bottom: box.y + box.h * INNER_B
   };
 }
+// Le contour de ce rectangle, avec le fond arrondi de la fiole.
 function liquidPath(ctx, inner) {
   const r = (inner.right - inner.left) / 2;
   const cx = (inner.left + inner.right) / 2;
@@ -225,6 +245,7 @@ function liquidPath(ctx, inner) {
   ctx.lineTo(inner.right, inner.top);
   ctx.closePath();
 }
+// Dessine une fiole : La melasse, le bouchon, puis le verre par-dessus.
 function drawVial(ctx, box, slugs, style) {
   const img = vialImage();
   const dx = box.x - box.w / 2;
@@ -252,7 +273,7 @@ function drawVial(ctx, box, slugs, style) {
     const segH = slot * slug.h;
     const y = yCursor - segH;
     const isTop = i === bands.length - 1;
-    drawSlug(ctx, inner.left, y, inner.right - inner.left, segH, slug, isTop);
+    drawSlug(ctx, inner.left, y, inner.right - inner.left, segH, slug, isTop, style.time || 0);
     yCursor = y;
   }
   const shade = ctx.createLinearGradient(inner.left, 0, inner.right, 0);
@@ -298,6 +319,7 @@ function drawVial(ctx, box, slugs, style) {
     ctx.globalAlpha = 1;
   }
 }
+// Colle les unites de meme couleur en un seul bloc. Le voile aussi.
 function bandsOf(slugs) {
   const out = [];
   for (const slug of slugs) {
@@ -312,13 +334,31 @@ function bandsOf(slugs) {
   }
   return out;
 }
-function drawSlug(ctx, x, y, w, h, slug, isTop) {
+// Peint une bande de melasse, ou le voile.
+// Le voile est une cendre chaude, plus claire que le fond. Aucune des douze couleurs.
+// Un reflet de lampe le traverse lentement, le meme sur toutes les fioles.
+function drawSlug(ctx, x, y, w, h, slug, isTop, time) {
   if (slug.hidden) {
     const g2 = ctx.createLinearGradient(x, y, x, y + h);
-    g2.addColorStop(0, "rgba(150, 132, 160, 0.96)");
-    g2.addColorStop(1, "rgba(58, 42, 70, 0.98)");
+    g2.addColorStop(0, "rgba(214, 196, 176, 0.98)");
+    g2.addColorStop(0.45, "rgba(150, 118, 96, 0.99)");
+    g2.addColorStop(1, "rgba(96, 70, 56, 1)");
     ctx.fillStyle = g2;
     ctx.fillRect(x, y - 1, w, h + 2);
+    const travel = (Math.sin((time || 0) * 0.45) + 1) / 2;
+    const bandH = Math.max(8, h * 0.28);
+    const bandY = y + travel * Math.max(0, h - bandH);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    const shine = ctx.createLinearGradient(x, bandY, x, bandY + bandH);
+    shine.addColorStop(0, "rgba(255, 214, 150, 0)");
+    shine.addColorStop(0.5, "rgba(255, 206, 140, 0.3)");
+    shine.addColorStop(1, "rgba(255, 214, 150, 0)");
+    ctx.fillStyle = shine;
+    ctx.fillRect(x, bandY, w, bandH);
+    ctx.restore();
     return;
   }
   const ink = MELASSES[slug.color] ?? MELASSES[0];
@@ -343,6 +383,7 @@ function drawSlug(ctx, x, y, w, h, slug, isTop) {
     ctx.restore();
   }
 }
+// Un rectangle a coins ronds. Secours si l'image du bouchon manque.
 function roundRect(ctx, x, y, w, h, r) {
   const radius = Math.min(r, w / 2, h / 2);
   ctx.beginPath();

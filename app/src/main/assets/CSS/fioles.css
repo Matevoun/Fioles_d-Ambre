@@ -1,13 +1,24 @@
 /*
- * Apparence : Fioles d'Ambre
+ * Les Fioles d'Ambre
  * Les boutons, les textes, les fenetres. Pas les fioles : Elles sont dessinees dans JS/dessin.js.
  * Les couleurs nommees sont en tete, dans :root.
  * Les polices sont dans fonts/, a cote de index.html. Deux fichiers : Fraunces.woff2 et Outfit.woff2.
  * On ne charge plus rien chez Google. Ni la page web, ni l'application Android.
  * ©2026, Mathieu CHARREYRE pour WDA & Ambre.
  * Avant une modification : Lire JS/doctrine.js
+ *
+ * Ce fichier est fait pour etre lu. Les autres, dans le dossier JS :
+ *    badge.js  : Le badge Play
+ *    dessin.js : Les fioles
+ *  doctrine.js : Les regles de codage
+ *      jeu.js  : La partie
+ *    regle.js  : Les regles
+ *    son.js    : Les sons
+ *    textes.js : Les textes
+ * Les images sont dans Picts. La feuille est CSS/fioles.css.
  */
 
+/* Police des titres. */
 @font-face {
   font-family: Fraunces;
   src: url("../fonts/Fraunces.woff2") format("woff2");
@@ -15,6 +26,7 @@
   font-display: swap;
 }
 
+/* Police des boutons et du texte courant. */
 @font-face {
   font-family: Outfit;
   src: url("../fonts/Outfit.woff2") format("woff2");
@@ -22,6 +34,7 @@
   font-display: swap;
 }
 
+/* Les noms de couleurs et de polices. Le reste du fichier les appelle. */
 :root {
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
@@ -34,6 +47,7 @@
   --color-line: #3d2c36;
 }
 
+/* La page : Fond encre, texte parchemin, liens ambre, main sur un bouton actif. */
 button:not(:disabled),
 [role="button"]:not(:disabled) {
   cursor: pointer;
@@ -57,6 +71,7 @@ a {
   color: var(--color-lamp);
 }
 
+/* La scene : Toute la hauteur, en colonne, sans defilement. */
 .stage {
   position: relative;
   height: 100dvh;
@@ -76,6 +91,7 @@ a {
   background-repeat: no-repeat;
 }
 
+/* Accueil : bouton son en haut a droite, carte sombre pour lire sur le laboratoire. */
 .stage.title .title-mute {
   position: absolute;
   top: calc(0.7rem + env(safe-area-inset-top));
@@ -90,6 +106,7 @@ a {
   padding: 1.3rem 1.15rem 1.15rem;
 }
 
+/* Le bloc du titre, centre, largeur plafonnee. */
 .title-card {
   margin: auto;
   width: min(28rem, calc(100% - 2rem));
@@ -99,6 +116,7 @@ a {
   text-align: center;
 }
 
+/* Ecran etroit : Le texte monte, les fioles cassees restent en bas. */
 @media (max-width: 719px) {
   .stage.title {
     background-position: center, center bottom;
@@ -109,6 +127,7 @@ a {
   }
 }
 
+/* La petite ligne au-dessus du titre, et les titres en Fraunces. */
 .eyebrow {
   margin: 0;
   letter-spacing: 0.16em;
@@ -131,6 +150,7 @@ a {
   color: var(--color-parchment);
 }
 
+/* Le texte courant, plus discret que le titre. */
 .rule,
 .card p,
 .band,
@@ -143,6 +163,7 @@ a {
   margin: 0;
 }
 
+/* Barre du haut pendant la partie. Autre melange et le son restent sur une ligne. */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -159,6 +180,7 @@ a {
   flex: none;
 }
 
+/* Ecran tres etroit : Le bouton Autre melange rapetisse, il ne passe pas a la ligne. */
 @media (max-width: 520px) {
   .top-actions .btn {
     font-size: 0.82rem;
@@ -180,6 +202,7 @@ a {
   white-space: nowrap;
 }
 
+/* Ecran etroit : La marque et les boutons sur une ligne, le niveau en dessous, sur toute la largeur. */
 @media (max-width: 640px) {
   .topbar {
     display: grid;
@@ -215,6 +238,7 @@ a {
   }
 }
 
+/* Le nom du jeu en petit, et le numero de version plus discret. */
 .mark {
   margin: 0;
   font-size: 0.75rem;
@@ -235,6 +259,7 @@ a {
   margin: -0.35rem 0 0;
 }
 
+/* La ligne sous le niveau, et la consigne sous la barre. */
 .band,
 .note {
   margin: 0.15rem 0 0;
@@ -250,6 +275,7 @@ a {
   opacity: 0.8;
 }
 
+/* La zone des fioles. Elle prend toute la place restante. */
 .play-canvas {
   flex: 1;
   min-height: 0;
@@ -262,6 +288,7 @@ a {
   touch-action: none;
 }
 
+/* Les quatre boutons du bas. Deux colonnes au doigt, quatre sur un ecran large. */
 .dock {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -275,6 +302,7 @@ a {
   }
 }
 
+/* Paysage : Tout rapetisse pour que les fioles gardent la hauteur. */
 @media (max-height: 520px) {
   .topbar {
     padding: 0.2rem 0.7rem 0;
@@ -331,6 +359,7 @@ a {
   }
 }
 
+/* Tous les boutons ont la meme hauteur. Le principal est ambre, le fantome est vide. */
 .btn,
 .icon-btn {
   display: inline-flex;
@@ -357,6 +386,7 @@ a {
   display: block;
 }
 
+/* Tres petit ecran : Le texte des boutons du bas rapetisse, il ne se coupe pas. */
 @media (max-width: 390px) {
   .dock .btn {
     font-size: 0.82rem;
@@ -385,6 +415,7 @@ a {
   flex: none;
 }
 
+/* Les fenetres : Un voile sur tout l'ecran, une carte au centre. */
 .veil {
   position: fixed;
   inset: 0;
@@ -420,6 +451,7 @@ a {
   text-align: center;
 }
 
+/* Le mot benevollement, plus grand. Puis la licence, puis les liens. */
 .credits strong {
   display: inline-block;
   font-family: var(--font-display);
@@ -436,10 +468,12 @@ a {
 
 .links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 1.2rem;
+  gap: 0.35rem 1.2rem;
 }
 
+/* Le contour ambre quand on navigue au clavier. */
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--color-lamp);

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Fioles d'Ambre : Jeu gratuit de tri de mélasses</title>
-    <meta name="description" content="Jeu gratuit pour ranger des mélasses colorées dans des fioles de verre. Une seule règle, sans publicité et sans paiement." />
+    <meta name="description" content="Jeu de tri de mélasses colorées en fioles (water sort). Gratuit, sans pub et 100% hors ligne/sans paiement." />
     <meta name="author" content="Mathieu CHARREYRE" />
     <meta name="theme-color" content="#161018" />
     <meta name="color-scheme" content="dark" />
@@ -17,14 +17,14 @@
     <meta property="og:site_name" content="Mathieu CHARREYRE" />
     <meta property="og:url" content="https://mathieu.charreyre.net/Fioles/" />
     <meta property="og:title" content="Fioles d'Ambre : Jeu gratuit de tri de mélasses" />
-    <meta property="og:description" content="Ranger des mélasses colorées dans des fioles. Une seule règle, sans publicité et sans paiement." />
+    <meta property="og:description" content="Jeu de tri de mélasses colorées en fioles (water sort). Gratuit, sans pub et 100% hors ligne/sans paiement." />
     <meta property="og:image" content="https://mathieu.charreyre.net/Fioles/Picts/partage.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Les Folies d'Ambre, barré. Pardon ... Les Fioles d'Ambre." />
+    <meta property="og:image:alt" content="Les Folies d'Ambre, heu ... Pardon ... Les Fioles d'Ambre." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Fioles d'Ambre : Jeu gratuit de tri de mélasses" />
-    <meta name="twitter:description" content="Ranger des mélasses colorées dans des fioles. Une seule règle, sans publicité et sans paiement." />
+    <meta name="twitter:description" content="Jeu de tri de mélasses colorées en fioles (water sort). Gratuit, sans pub et 100% hors ligne/sans paiement." />
     <meta name="twitter:image" content="https://mathieu.charreyre.net/Fioles/Picts/partage.png" />
     <!-- Polices locales : fonts/Fraunces.woff2 et fonts/Outfit.woff2, declarees dans CSS/fioles.css. Aucune feuille distante. -->
     <link rel="stylesheet" href="./CSS/fioles.css" />
@@ -35,18 +35,24 @@
         "name": "Fioles d'Ambre",
         "url": "https://mathieu.charreyre.net/Fioles/",
         "image": "https://mathieu.charreyre.net/Fioles/Picts/partage.png",
-        "description": "Jeu gratuit pour ranger des mélasses colorées dans des fioles de verre. Une seule règle, sans publicité et sans paiement.",
+        "description": "Jeu de tri de mélasses colorées en fioles (water sort). Gratuit, sans pub et 100% hors ligne/sans paiement.",
         "inLanguage": "fr",
         "genre": "Puzzle",
-        "softwareVersion": "0.21",
+        "softwareVersion": "0.22",
         "playMode": "SinglePlayer",
-        "gamePlatform": ["Web", "Navigateur mobile"],
+        "gamePlatform": ["Web", "Android"],
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "EUR"
         },
+        "applicationCategory": "Game",
+        "operatingSystem": "Web, Android",
+        "sameAs": [
+          "https://play.google.com/store/apps/details?id=org.wda.fioles",
+          "https://wdassos.itch.io/les-fioles-dambre"
+        ],
         "author": {
           "@type": "Person",
           "name": "Mathieu CHARREYRE",
@@ -60,6 +66,7 @@
       }
     </script>
   </head>
+
   <body>
     <div id="app"></div>
     <noscript>
@@ -67,6 +74,7 @@
         <p class="eyebrow">Pour Ambrinette</p>
         <h1>Fioles d'Ambre</h1>
         <p class="rule">Jeu gratuit pour ranger des mélasses colorées dans des fioles de verre. Une seule règle : Verser une couleur sur la même couleur, ou dans une fiole vide. Sans publicité et sans paiement. Développé bénévolement par Mathieu CHARREYRE pour l'Association WDA.</p>
+        <p class="rule"><a href="https://play.google.com/store/apps/details?id=org.wda.fioles">Google Play</a> · <a href="https://wdassos.itch.io/les-fioles-dambre">itch.io</a></p>
       </main>
     </noscript>
     <script type="module" src="./JS/jeu.js"></script>

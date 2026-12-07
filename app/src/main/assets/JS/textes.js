@@ -1,6 +1,17 @@
 /*
- * Textes : Fioles d'Ambre
+ * Les Fioles d'Ambre
  * ©2026, Mathieu CHARREYRE pour WDA & Ambre.
+ * Avant une modification : Lire JS/doctrine.js
+ *
+ * Ce fichier est fait pour etre lu. Les autres, dans le meme dossier JS :
+ *    badge.js  : Le badge Play
+ *    dessin.js : Les fioles
+ *  doctrine.js : Les regles de codage
+ *      jeu.js  : La partie
+ *    regle.js  : Les regles
+ *    son.js    : Les sons
+ *    textes.js : Les textes
+ * Les images sont dans Picts. La feuille est CSS/fioles.css.
  */
 
 // Phrases lues par le joueur.
@@ -46,6 +57,7 @@ const textes = {
   prenom: "Le pr\xE9nom du jeu est celui du Cafard Ambre ;-).",
   licence: "Licence CC BY-NC-SA 4.0.",
   versionWeb: "Version web",
+  itch: "itch.io",
   confidentialite: "Confidentialité",
   don: "Si ce jeu vous amuse, un don \xE0 l'association suffit. Rien n'est obligatoire.",
   hello: "HelloAsso",
@@ -64,6 +76,7 @@ const textes = {
   urlAuteur: "https://mathieu.charreyre.net",
   urlAsso: "https://wda-fr.org",
   urlWeb: "https://mathieu.charreyre.net/Fioles",
+  urlItch: "https://wdassos.itch.io/les-fioles-dambre",
   urlConfidentialite: "https://wda-fr.org/index.php?page=Apps/fioles-d-ambre",
   urlHello: "https://www.helloasso.com/associations/association-wda/formulaires/1",
   urlPaypal: "https://www.paypal.com/donate/?hosted_button_id=DZRY58WUANTAJ",
@@ -86,18 +99,17 @@ const textes = {
   aideAuteur: "Ouvrir le site de Mathieu CHARREYRE.",
   aideAsso: "Ouvrir le site de l'Association WDA.",
   aideWeb: "Jouer à la même version dans le navigateur.",
+  aideItch: "Jouer aussi sur itch.io.",
   aideConfidentialite: "Lire les règles de confidentialité de l'application.",
   aideHello: "Faire un don à l'association sur HelloAsso.",
   aidePaypal: "Faire un don à l'association sur PayPal."
 };
 
-// Colle un nombre devant un mot du bloc ci-dessus.
-// ligneCoups : 1 Coup, ou 12 coups.
-// ligneNiveau : 3 Melasses, 2 fioles vides. Avec le voile, ajoute couches voilees.
-// Le singulier et le pluriel restent ici, pas dans la regle.
+// Colle un nombre devant coup ou coups.
 function ligneCoups(n) {
   return n === 1 ? `1 ${textes.coup}` : `${n} ${textes.coups}`;
 }
+// Decrit le niveau : Nombre de melasses, fioles vides, et le voile s'il y en a un.
 function ligneNiveau(spec) {
   const mel = `${spec.colors} ${textes.melasses}`;
   const empty = spec.empties > 1 ? `${spec.empties} ${textes.fiolesVides}` : textes.fioleVide;

@@ -1,11 +1,22 @@
 /*
- * # Doctrine : Fioles d'Ambre
+ * Les Fioles d'Ambre
+ * Les regles de codage.
  * ©2026, Mathieu CHARREYRE pour WDA & Ambre.
  *
- * ## Obligations
- * Toute modification de ce jeu, par un humain ou par une IA, commence par la lecture de ce fichier. Le bandeau en tête des fichiers de code le rappelle. On ne le retire pas.
+ * Ce fichier est fait pour etre lu. Les autres, dans le meme dossier JS :
+ *    badge.js  : Le badge Play
+ *    dessin.js : Les fioles
+ *  doctrine.js : Les regles de codage
+ *      jeu.js  : La partie
+ *    regle.js  : Les regles
+ *    son.js    : Les sons
+ *    textes.js : Les textes
+ * Les images sont dans Picts. La feuille est CSS/fioles.css.
  *
- * Le numéro de jeu doit être visible à l'écran. On l'incrémente dans le cas d'un changement. On ne le cache pas.
+ * ## Obligations
+ * Toute modification de ce jeu, par un humain ou par une IA, commence par la lecture de ce fichier. Le bandeau en tête des fichiers de code le rappelle. On ne le retire pas. Toujours garder les commentaires, et les tenir à jour.
+ *
+ * Le numéro de jeu doit être visible à l'écran. On l'incrémente dans le cas d'un changement important. On ne le cache pas.
  *
  * ## Fichiers que l'on peut lire
  *
@@ -38,16 +49,16 @@
  *
  * ## Identité
  *
- * - Titre : **Fioles d'Ambre**.
+ * - Titre : **Les Fioles d'Ambre**.
  * - Clin d'oeil au prénom d'Ambre, mon petit Cafard, qui aime ce genre de jeu. ;-)
  * - Développé bénévolement par Mathieu CHARREYRE pour l'Association WDA (https://wda-fr.org).
  * - Pas de prix, pas de publicité, pas de jauge d'énergie, pas de coffre, pas de compte. Si quelqu'un veut donner, il donne à la WDA.
  * - HelloAsso : https://www.helloasso.com/associations/association-wda/formulaires/1
  * - PayPal : https://www.paypal.com/donate/?hosted_button_id=DZRY58WUANTAJ
- * - Licence : CC BY-NC-SA 4.0. C'est le nom court de : citer les crédits, pas de commercialisation, partage à l'identique. À l'écran, une seule ligne, sous la phrase sur Ambre.
- * - Dans À propos, sous la licence, deux liens au même format que HelloAsso et PayPal : Version web (https://mathieu.charreyre.net/Fioles) et Confidentialité (https://wda-fr.org/index.php?page=Apps/fioles-d-ambre). Pas sur l'accueil. L'accueil garde les fioles cassées. Chaque lien d'À propos a une bulle, comme les boutons : title et aria-label. Un lien n'a pas d'attribut alt.
+ * - Licence : CC BY-NC-SA 4.0. C'est le nom court de : Citer les crédits, pas de commercialisation, partage à l'identique. À l'écran, une seule ligne, sous la phrase sur Ambre.
+ * - Dans À propos, sous la licence, trois liens au même format que HelloAsso et PayPal : Version web (https://mathieu.charreyre.net/Fioles), itch.io (https://wdassos.itch.io/les-fioles-dambre) et Confidentialité (https://wda-fr.org/index.php?page=Apps/fioles-d-ambre). Le badge Google Play (https://play.google.com/store/apps/details?id=org.wda.fioles) est ajouté par JS/badge.js, seulement sur mathieu.charreyre.net et sur itch.io. Pas dans l'application. Pas sur l'accueil. L'accueil garde les fioles cassées. Chaque lien d'À propos a une bulle, comme les boutons : title et aria-label. Un lien n'a pas d'attribut alt.
  *
- * Le texte "À propos" reprend ces crédits. Le mot "bénévolement" reste plus grand que le corps, comme sur PixelGod.
+ * Le texte "À propos" reprend ces crédits. Le mot "bénévolement" reste plus grand que le corps, comme sur PixelGod ou WiFi Speed Test.
  *
  * ## Règle unique
  *
@@ -87,13 +98,13 @@
  *
  * Le 59 est le dernier cran. Après, le nombre de mélasses ne monte plus. Il n'y a pas de 13e couleur. Les niveaux continuent, chacun avec son mélange, à cette difficulté.
  *
- * Le bandeau ne s'ouvre qu'une fois, après le 59, avant le 60. La difficulté maximale est atteinte, les suivants restent à ce niveau. On peut continuer, ou lâcher Ambre dans le labo. Tout recommencer le montrera de nouveau. Une partie déjà rangée, même rouverte ensuite, réaffiche la victoire. On ne la laisse pas devant Recommencer.
+ * Le bandeau ne s'ouvre qu'une fois, après le 59, avant le 60. La difficulté maximale est atteinte, les suivants restent à ce niveau. On peut continuer, ou lâcher Ambre dans le labo (Aie). Tout recommencer le montrera de nouveau. Une partie déjà rangée, même rouverte ensuite, réaffiche la victoire. On ne la laisse pas devant Recommencer.
  *
- * Le générateur part d'un tableau rangé et défait des versements légaux, à l'envers. Chaque niveau reste soluble. Le joueur peut mettre plus de coups que la ligne du tableau : c'est normal, la ligne est un chemin, pas un chrono. La campagne ne change pas d'un lancement à l'autre : le niveau 12 est toujours le même.
+ * Le générateur part d'un tableau rangé et défait des versements légaux, à l'envers. Chaque niveau reste soluble. Le joueur peut mettre plus de coups que la ligne du tableau : C'est normal, la ligne est un chemin, pas un chrono. La campagne ne change pas d'un lancement à l'autre : Le niveau 12 est toujours le même.
  *
  * Panique dans le labo est à côté, pas à la place. Même générateur, entre 8 et 12 mélasses, toujours une fiole vide, toujours le voile. Le nombre est tiré avec le mélange. Sans le voile, ce serait un gros niveau du début. Chaque partie est neuve et soluble. L'indice suit ce mélange, pas un numéro de niveau. Recommencer rejoue le même mélange. Autre mélange en tire un nouveau. Retour à la campagne rend la partie laissée en cours. Panique ne débloque aucun niveau.
  *
- * Chaque bouton a une bulle au survol, dans `textes.js` (les clés `aide...`). Ce n'est pas le mot écrit sur le bouton. Un bouton n'a pas d'attribut alt : le titre et le nom pour le lecteur d'écran portent la bulle. Les icônes gardent un alt vide, le bouton parle déjà.
+ * Chaque bouton a une bulle au survol, dans `textes.js` (les clefs `aide...`). Ce n'est pas le mot écrit sur le bouton. Un bouton n'a pas d'attribut alt : Le titre et le nom pour le lecteur d'écran portent la bulle. Les icônes gardent un alt vide, le bouton parle déjà.
  *
  * Le voile cache seulement ce qui est sous la bande de couleur du dessus. On voit toujours toute la couleur versable. Ce qui est caché forme un seul bloc, sans trou ni tranche. Quand la bande part, la bande suivante se dévoile en entier.
  *
@@ -103,13 +114,13 @@
  *
  * ## Matières
  *
- * La mélasse est épaisse, lente, lisible. Couleurs franches. Pas de bonbon criard, pas de style publicitaire vulgaire.
+ * La mélasse est épaisse, lente, lisible. Couleurs franches. Pas de bonbon criard, pas de style publicitaire vulgaire. La première mélasse est de couleur ambrée, pour rappeler Ambre.
  *
  * Pas de motif dans le liquide. Ni points, ni hachures, ni chevrons, ni vagues dessinées.
  *
  * Plusieurs unités de la même couleur, l'une sur l'autre, forment un seul bloc. Pas de barre entre elles. Ce bloc se verse en une fois : C'est déjà la règle, le haut d'une même couleur part ensemble. Deux couleurs différentes restent deux bandes, avec une séparation lisible.
  *
- * La paroi de verre est une image, pas un dessin de code. Fichier : `Picts/fiole.png`, la fiole 512×1024 au fond transparent (`fiole_FIXED_512x1024`). L'intérieur est vide pour laisser voir la mélasse. On ne l'étire pas : le cadre du jeu garde le rapport 1:2 de cette image.
+ * La paroi de verre est une image, pas un dessin de code. Fichier : `Picts/fiole.png`, la fiole 512×1024 au fond transparent (`fiole_FIXED_512x1024`). L'intérieur est vide pour laisser voir la mélasse. On ne l'étire pas : Le cadre du jeu garde le rapport 1:2 de cette image.
  *
  * Le liquide, le ménisque et le filet qui se verse restent dessinés par le code. Une image fixe ne sait pas verser. Pas de planche de sprites de liquide.
  *
@@ -118,7 +129,7 @@
  * Assets utiles encore, si on en ajoute (fond transparent, vue de face, aucun texte dans l'image) :
  *
  * - Un fond d'atelier sombre, lampe ambrée, sans aucune fiole
- * - Une icône : une seule fiole de verre, mélasse ambrée
+ * - Une icône : Une seule fiole de verre, mélasse ambrée
  * - Eventuellement une goutte discrète, pour l'écran de victoire
  *
  * Le bouchon est `Picts/bouchon.png` : Un cylindre de liège, fond transparent, sans chapeau. Il est dessiné avant le verre, pour se voir en transparence. Il est un peu plus large que le trou, un peu plus long que l'image, et le haut dépasse un peu du buvant. On ne le dessine pas dans l'image de la fiole.
@@ -129,17 +140,17 @@
  *
  * Sur un écran étroit, le titre du niveau et la ligne des mélasses prennent toute la largeur. Autre mélange et le son restent sur la ligne de la marque. Le nombre de coups ne se coupe pas du mot « coups ».
  *
- * À ne pas faire dessiner : planches de liquides, douze bouteilles différentes, texte, personnages, motifs à coller dans la mélasse.
+ * À ne pas faire dessiner : Planches de liquides, douze bouteilles différentes, texte, personnages, motifs à coller dans la mélasse.
  *
  * ## Portage
  *
- * La version jouable est le client web, au doigt, téléphone compris. Un port Godot recopiera cette règle, cette courbe et ces crédits. Il ne les réinvente pas.
+ * La version jouable est le client web, au doigt, mobile compris.
  *
- * La 0.21 aligne le numéro du site sur l'application. Le correctif ne concerne que le lancement Android. La partie dans le navigateur ne change pas. Le numéro affiché vient de GAME_VERSION, en bas de ce fichier.
+ * La 0.22 change le voile. Les couches cachées sont une cendre chaude, plus claire que le fond, aucune des douze couleurs. Un reflet de lampe les traverse lentement, le même partout. Le numéro affiché vient de GAME_VERSION, en bas de ce fichier. Il est le même sur le site et dans l'application.
  *
  * ## Commentaires
  *
  * Les commentaires de code restent sans accents. Le texte que lit le joueur est en Français accentué.
  */
 export const DOCTRINE_VERSION = 1;
-export const GAME_VERSION = "0.21";
+export const GAME_VERSION = "0.22";

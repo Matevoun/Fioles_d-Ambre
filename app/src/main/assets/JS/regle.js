@@ -1,8 +1,18 @@
 /*
- * Regle : Fioles d'Ambre
+ * Les Fioles d'Ambre
  * La regle, les niveaux, l'indice. Pas de dessin ici.
  * ©2026, Mathieu CHARREYRE pour WDA & Ambre.
  * Avant une modification : Lire JS/doctrine.js
+ *
+ * Ce fichier est fait pour etre lu. Les autres, dans le meme dossier JS :
+ *    badge.js  : Le badge Play
+ *    dessin.js : Les fioles
+ *  doctrine.js : Les regles de codage
+ *      jeu.js  : La partie
+ *    regle.js  : Les regles
+ *    son.js    : Les sons
+ *    textes.js : Les textes
+ * Les images sont dans Picts. La feuille est CSS/fioles.css.
  */
 
 const CAPACITY = 4;
@@ -20,7 +30,7 @@ const MELASSES = [
   { name: "Prune", fill: "#8a3d5b", deep: "#4e2032", light: "#e7b0c4" },
   { name: "Safran", fill: "#e2c14a", deep: "#8f7410", light: "#fff1b0" }
 ];
-// Apres le 40, la courbe monte encore. Au 59 elle s'arrete : 12 couleurs, pas une de plus.
+// Apres le 40, la courbe monte encore. Au 59 elle s'arrete : 12 Couleurs, pas une de plus.
 function specFor(level) {
   const n = Math.max(1, Math.floor(level));
   if (n === 1) return { colors: 3, empties: 2, hidden: false, scramble: 3 };
@@ -59,10 +69,12 @@ function revealVialTop(vial) {
     vial[i].hidden = false;
   }
 }
+// Devoile le haut de chaque fiole.
 function revealBoard(vials) {
   for (const v of vials) revealVialTop(v);
   return vials;
 }
+// La bande du dessus : Sa couleur et son nombre d'unites. Null si elle est voilee ou si la fiole est vide.
 function topRun(vial) {
   if (vial.length === 0) return null;
   const color = vial[vial.length - 1].color;
@@ -256,6 +268,7 @@ function generateBerzerk(seed) {
   const made = pickScramble(spec, (salt) => (base + salt * 131 + 17) >>> 0, 8);
   return { spec, seed: base, vials: made.vials, solution: made.solution };
 }
+// Parmi plusieurs graines, garde le melange soluble dont le chemin est le plus long.
 function pickScramble(spec, seedAt, salts) {
   let best = null;
   for (let salt = 0; salt < salts; salt++) {
@@ -303,6 +316,7 @@ function scoreMove(vials, m) {
   if (mono && !isSealed(next[m.to])) s -= 25;
   return s;
 }
+// Une chaine qui identifie un plateau, voile compris.
 function boardKey(vials) {
   return vials.map((v) => v.map((s) => `${s.color}${s.hidden ? "?" : ""}`).join(",")).join("|");
 }
@@ -335,7 +349,7 @@ function hintAlong(vials, start, solution) {
   return back;
 }
 // Le prochain coup d'une ligne qui gagne. Pas une note qui mene au mur.
-// line : le melange de Panique, deja tire. Sinon on reconstruit le niveau.
+// line : Le melange de Panique, deja tire. Sinon on reconstruit le niveau.
 function hintMove(vials, level, line) {
   if (isWon(vials)) return null;
   if (line && line.start && line.solution) {
@@ -368,6 +382,7 @@ function hintMove(vials, level, line) {
   }
   return best;
 }
+// Nombre de couleurs encore presentes sur le plateau.
 function colorsIn(vials) {
   const colors = new Set();
   for (const v of vials) for (const s of v) colors.add(s.color);
@@ -474,9 +489,9 @@ function selfTest() {
   const ok = lines.every((l) => !l.startsWith("FAIL"));
   return { ok, lines };
 }
-// false : aucun enchainement ne gagne, meme si un versement reste.
-// null : pas le temps d'etre sur, ou un versement devoile encore une couche. On ne bloque pas.
-// true : un chemin gagne.
+// false : Aucun enchainement ne gagne, meme si un versement reste.
+// null : Pas le temps d'etre sur, ou un versement devoile encore une couche. On ne bloque pas.
+// true : Un chemin gagne.
 function canStillWin(vials) {
   if (isWon(vials)) return true;
   const moves = legalMoves(vials);
