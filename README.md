@@ -1,6 +1,6 @@
 # Fioles d'Ambre
 
-Version 0.21.
+Version 0.22.
 
 Jeu de tri de mélasses. Une seule règle : Verser une mélasse sur la même couleur, ou dans une fiole vide. Gratuit, sans publicité ni achat.
 
@@ -8,6 +8,8 @@ Développé bénévolement par Mathieu CHARREYRE pour l'Association WDA. Le pré
 
 - Jouer : https://mathieu.charreyre.net/Fioles/
 - Google Play : https://play.google.com/store/apps/details?id=org.wda.fioles
+- hitch.io : https://wdassos.itch.io/les-fioles-dambre
+- PixelPicked : https://pixelpicked.com/game/6OT4OLd6AIK/les-fioles-dambre
 - Association : https://wda-fr.org
 
 ## Android
