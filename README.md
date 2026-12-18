@@ -4,7 +4,7 @@ Version 0.22.
 
 Jeu de tri de mélasses. Une seule règle : Verser une mélasse sur la même couleur, ou dans une fiole vide. Gratuit, sans publicité ni achat.
 
-Développé bénévolement par Mathieu CHARREYRE pour l'Association WDA. Le prénom du jeu est celui d'Ambre.
+Développé bénévolement par Mathieu CHARREYRE pour l'Association WDA. Le prénom du jeu est celui de sa fille Ambre.
 
 - Jouer : https://mathieu.charreyre.net/Fioles/
 - Google Play : https://play.google.com/store/apps/details?id=org.wda.fioles
